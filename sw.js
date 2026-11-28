@@ -1,4 +1,4 @@
-const CACHE = 'meus-gastos-v69';
+const CACHE = 'meus-gastos-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const ASSETS = [
   './js/notif.js',
   './js/receitas.js',
   './js/lancamentos.js',
+  './js/faturas.js',
   './js/profiles.js',
   './js/init.js',
   './js/search.js',

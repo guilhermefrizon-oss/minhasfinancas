@@ -4,7 +4,7 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
          browserLocalPersistence, browserSessionPersistence, setPersistence }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, enableMultiTabIndexedDbPersistence,
-         doc, setDoc, getDoc, onSnapshot }
+         doc, setDoc, getDoc, getDocFromServer, onSnapshot }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
 
@@ -42,7 +42,7 @@ window._fbFns  = {
   createUserWithEmailAndPassword, signInWithEmailAndPassword,
   sendPasswordResetEmail, signOut, onAuthStateChanged,
   setPersistence, browserLocalPersistence, browserSessionPersistence,
-  doc, setDoc, getDoc, onSnapshot
+  doc, setDoc, getDoc, getDocFromServer, onSnapshot
 };
 
 // Observer de auth

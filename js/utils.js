@@ -99,7 +99,7 @@ function setMoneyField(id, val) {
 }
 
 function initMoneyFields() {
-  ['in-valor', 'in-rec-valor', 'edit-valor', 'edit-rec-valor', 'recurring-edit-value'].forEach(id => {
+  ['in-valor', 'in-rec-valor', 'edit-valor', 'edit-rec-valor', 'recurring-edit-value', 'invoice-edit-value'].forEach(id => {
     const el = document.getElementById(id);
     if (el) applyMoneyMask(el);
   });

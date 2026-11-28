@@ -384,6 +384,7 @@ window._onFbLogin = async function(user){
 
     // 3. Inicia listener em tempo real (funciona offline também com nova API)
     startRealtimeSync(user.uid);
+    if(typeof startInvoiceSync === 'function') startInvoiceSync(user.uid);
   } catch(e){
     console.warn('Erro no login:', e);
     const localD = localStorage.getItem('gastos_cache_desp');
@@ -410,6 +411,7 @@ window._onFbLogin = async function(user){
 };
 
 window._onFbLogout = function(){
+  if(typeof stopInvoiceSync === 'function') stopInvoiceSync();
   if (_unsubscribeSync) {
     _unsubscribeSync();
     _unsubscribeSync = null;
