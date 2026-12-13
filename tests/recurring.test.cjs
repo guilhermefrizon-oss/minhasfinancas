@@ -26,7 +26,7 @@ function app() {
     saves: 0,
     saveData() { ctx.saves++; storage.set('data', JSON.stringify(ctx.DATA)); },
   });
-  for (const name of ['utils','despesas','lancamentos','overview','settings']) {
+  for (const name of ['utils','despesas','lancamentos','overview','settings','notif']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../js',name+'.js'),'utf8'),ctx);
   }
   vm.runInContext(`
@@ -313,4 +313,19 @@ test('salvamento real move cadastro quitado à lixeira e persiste o encerramento
   assert.equal(JSON.parse(a.storage.get('gastos_cache_recorrentes')).length,0);
   assert.equal(JSON.parse(a.storage.get('gastos_cache_lixeira'))[0].item.id,r.id);
   assert.equal(JSON.parse(a.storage.get('gastos_cache_desp')).length,4);
+});
+
+test('recorrência que chega ao fim aparece nos alertas e pode ser estendida',()=>{
+  const a=app();a.ctx.refreshRecurringAdmin=()=>{};
+  a.ctx.DATA.recorrentesVersao=3;
+  a.ctx.DATA.recorrentes=[{id:'ap',nome:'Apartamento',cat:'Moradia',val:1000,diaVenc:10,inicio:'2026-01',fim:'2026-10',ativo:true},{id:'ok',nome:'Luz',val:50,inicio:'2026-01',fim:'2027-06',ativo:true}];
+  assert.deepEqual(a.ctx.recurringsToExtend().map(r=>r.id),['ap']);
+  a.ctx.renderNotif();
+  assert.match(a.fields['notif-list'].innerHTML,/Apartamento/);assert.doesNotMatch(a.fields['notif-list'].innerHTML,/Luz/);
+  a.ctx.extendRecurring('ap',6);
+  assert.equal(a.ctx.DATA.recorrentes[0].fim,'2027-04');
+  assert.equal(a.ctx.recurringsToExtend().length,0);
+  a.ctx.DATA.recorrentes[1].fim='2026-10';a.ctx.dismissRecurringExtend('ok');
+  assert.equal(a.ctx.recurringsToExtend().length,0);
+  a.ctx.extendRecurring('ap','none');assert.equal(a.ctx.DATA.recorrentes[0].fim,undefined);
 });
