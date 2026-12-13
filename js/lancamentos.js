@@ -124,10 +124,13 @@ function recurringCard(r){
   const active=recurringIsActive(r),ended=recurringIsEnded(r);
   const value=r.val==null?'Valor variável':fmt(r.val);
   const due=r.diaVenc?`Vence dia ${r.diaVenc}`:'Sem vencimento';
+  const canExtend=!!r.fim&&r.fim<=currentMonthKey()&&!r.encerradaEm;
+  const extendRow=canExtend?`<div class="recurring-extend" style="grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px"><span style="font-size:12px;color:var(--text2)">Estender até:</span>${[[3,'+3 meses'],[6,'+6 meses'],[12,'+12 meses'],["'none'",'Sem prazo']].map(([a,l])=>`<button type="button" class="recurring-action" onclick="extendRecurring('${r.id}',${a})"><span>${l}</span></button>`).join('')}</div>`:'';
   return `<article class="recurring-admin-card">
     <div class="recurring-admin-main">${itemIcon(r.nome,r.icon)}<div class="recurring-admin-copy"><div class="recurring-admin-title">${r.nome}</div><div class="recurring-admin-meta">${catLabel(r.cat)}${r.pag?' · '+r.pag:''}</div><div class="recurring-admin-details"><strong>${value}</strong><span>Referência: ${mesLabel(month)}</span><span>${due}${r.fim?' · Até '+mesLabel(r.fim):''}${r.excluirAoQuitar?' · Exclusão após quitar as pendências':''}</span></div></div></div>
     <span class="recurring-state ${ended?'is-ended':active?'is-active':'is-paused'}">${ended?'Encerrada':active?'Ativa':'Pausada'}</span>
     <div class="recurring-admin-actions ${ended?'is-ended':''}">${ended?'':`<button type="button" class="recurring-action" onclick="toggleRecurringAccount('${r.id}')">${uiIcon(active?'pause':'play',15)}<span>${active?'Pausar':'Ativar'}</span></button>`}<button type="button" class="recurring-action" onclick="openEditRecurringAccount('${r.id}')">${uiIcon(ended?'eye':'edit',15)}<span>${ended?'Consultar':'Editar'}</span></button><button type="button" class="recurring-action is-danger" onclick="${ended?'deleteRecurringAccount':'openEndRecurringAccount'}('${r.id}')">${uiIcon(ended?'trash':'xCircle',15)}<span>${ended?'Excluir':'Encerrar'}</span></button></div>
+    ${extendRow}
   </article>`;
 }
 

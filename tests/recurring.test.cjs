@@ -329,3 +329,10 @@ test('recorrência que chega ao fim aparece nos alertas e pode ser estendida',()
   assert.equal(a.ctx.recurringsToExtend().length,0);
   a.ctx.extendRecurring('ap','none');assert.equal(a.ctx.DATA.recorrentes[0].fim,undefined);
 });
+test('cartão da conta recorrente oferece estender quando chegou ao fim',()=>{
+  const a=app();a.ctx.refreshRecurringAdmin=()=>{};
+  const r={id:'ap',nome:'Apartamento',val:1000,inicio:'2026-01',fim:'2026-10',ativo:true};
+  a.ctx.DATA.recorrentesVersao=3;a.ctx.DATA.recorrentes=[r];
+  assert.match(a.ctx.recurringCard(r),/extendRecurring\('ap',3\)/);
+  r.fim='2027-06';assert.doesNotMatch(a.ctx.recurringCard(r),/extendRecurring/);
+});
